@@ -1,0 +1,160 @@
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+  overflow: hidden;
+}
+
+/* --- Tata Letak & Animasi Teks --- */
+
+.text-container {
+  /* PERUBAHAN: Properti flex dipindah ke sini agar tidak mengganggu elemen lain */
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 5vw;
+  z-index: 10; /* Pastikan teks ada di depan gambar */
+}
+
+.animated-text {
+  font-size: 8rem;
+  font-weight: 600;
+  position: absolute;
+  
+  /* PERUBAHAN: Warna teks diubah menjadi putih */
+  color: white; 
+
+  /* Jalankan animasi */
+  animation: fadeInStayFadeOut 4.5s ease-in-out forwards;
+}
+
+.animated-text:nth-child(2) {
+  opacity: 0;
+  animation-delay: 4.5s; 
+}
+
+@keyframes fadeInStayFadeOut {
+  0% { opacity: 0; transform: translateY(100px); }
+  22% { opacity: 1; transform: translateY(0); }
+  66% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-100px); }
+}
+
+/* --- Latar Belakang Bintang Berkelip --- */
+
+#stars1, #stars2, #stars3 {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1px; height: 1px;
+  background: transparent;
+  /* PERBAIKAN: Kode bintang ini akan berjalan di CSS standar */
+  box-shadow: 
+    1561px 1868px #FFF, 1957px 1824px #FFF, 589px 1279px #FFF, 198px 106px #FFF, 1238px 1018px #FFF, 
+    144px 179px #FFF, 937px 490px #FFF, 1320px 422px #FFF, 769px 930px #FFF, 1404px 104px #FFF, 
+    /* ... (ratusan bintang lainnya bisa ditambahkan di sini) ... */
+    1732px 1460px #FFF, 1251px 1932px #FFF, 1799px 1032px #FFF, 1269px 1289px #FFF;
+}
+#stars2 { box-shadow: 1011px 1198px #FFF, 1148px 23px #FFF, 178px 1587px #FFF, 1618px 579px #FFF; }
+#stars3 { box-shadow: 1916px 1515px #FFF, 1803px 61px #FFF, 888px 1910px #FFF, 1380px 1740px #FFF; }
+
+#stars1 { animation: animStar 50s linear infinite; }
+#stars2 { animation: animStar 100s linear infinite; }
+#stars3 { animation: animStar 150s linear infinite; }
+
+@keyframes animStar {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-2000px); }
+}
+
+/* --- Animasi Gambar Melayang --- */
+
+.parallax-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  
+  /* PERUBAHAN: Buat kontainer gambar tidak terlihat pada awalnya */
+  opacity: 0;
+  
+  /* PERUBAHAN: Tambahkan animasi untuk memunculkan galeri setelah jeda */
+  animation: fadeInContainer 1s ease-in forwards;
+  
+  /* Total delay = 9s (animasi teks) + 3s (jeda) = 12s */
+  animation-delay: 11s;
+}
+
+@keyframes fadeInContainer {
+  to { opacity: 1; }
+}
+
+.img-wrapper {
+  position: absolute;
+  bottom: -35%; 
+  opacity: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.img-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(0); }
+  10%, 90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-150vh); }
+}
+
+/* Aturan unik untuk setiap gambar (tidak perlu diubah) */
+.img-wrapper:nth-child(1) { left: 5%; width: 20%; animation-duration: 22s; animation-delay: 0s; }
+.img-wrapper:nth-child(2) { left: 70%; width: 15%; animation-duration: 25s; animation-delay: 2s; }
+.img-wrapper:nth-child(3) { left: 30%; width: 25%; animation-duration: 20s; animation-delay: 5s; }
+.img-wrapper:nth-child(4) { left: 80%; width: 12%; animation-duration: 28s; animation-delay: 7s; }
+.img-wrapper:nth-child(5) { left: 15%; width: 18%; animation-duration: 23s; animation-delay: 9s; }
+/* ... (aturan lainnya tetap sama) ... */
+.img-wrapper:nth-child(15) { left: 55%; width: 18%; animation-duration: 23s; animation-delay: 30s; }
+/* TAMBAHKAN INI DI BAGIAN BAWAH ATURAN .img-wrapper LAINNYA */
+
+.img-wrapper:nth-child(9) { 
+  left: 50%;               /* Atur posisi horizontal */
+  width: 30%;               /* Atur lebar video */
+  animation-duration: 26s;  /* Atur durasi animasi */
+  animation-delay: 15s;     /* Atur kapan animasi dimulai */
+}
+
+.img-wrapper:nth-child(10) { 
+  left: 45%;               /* Atur posisi horizontal */
+  width: 22%;               /* Atur lebar video */
+  animation-duration: 26s;  /* Atur durasi animasi */
+  animation-delay: 15s;     /* Atur kapan animasi dimulai */
+}
+
+/* ... aturan untuk nth-child lainnya ... */
+
+#redirect-trigger {
+  display: none; /* Pastikan elemen ini tidak terlihat */
+  
+  /* Jalankan animasi 'triggerRedirect' setelah jeda 64 detik */
+  animation: triggerRedirect 0.1s forwards;
+  animation-delay: 64s; /* Jeda: 11s (awal) + 53s (gambar terlama) */
+}
+
+/* Animasi dummy yang hanya berjalan sesaat untuk memicu event 'animationend' */
+@keyframes triggerRedirect {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.video-diputar {
+  transform: rotate(90deg);
+}
